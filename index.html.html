@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Utami's Vinyl Shelf</title>
+  <style>
+    body {
+      background-color: #B6D8F2;
+      color: #1a1a2e;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding: 35px 20px;
+      margin: 0;
+      transition: background-color 0.8s ease, color 0.8s ease;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    }
+    h1 {
+      margin-top: 0;
+      letter-spacing: 2px;
+    }
+    .rak-vinyl {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin: 25px 0;
+    }
+    .item-vinyl {
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .item-vinyl:hover {
+      transform: translateY(-8px);
+    }
+    .piringan {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        #111 0px,
+        #111 4px,
+        #222 5px,
+        #111 6px
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+      position: relative;
+    }
+    .label-tengah {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      border: 3px solid #111;
+    }
+    .lubang {
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      border-radius: 50%;
+      position: absolute;
+    }
+    .berputar {
+      animation: putar 3s linear infinite;
+    }
+    @keyframes putar {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .nama-genre {
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .kotak-lirik {
+      background: rgba(0, 0, 0, 0.18);
+      padding: 20px;
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+    #judulVibe {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    #teksLirik {
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 15px;
+      white-space: pre-line;
+    }
+    #wadahPlayer {
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>UTAMI'S VINYL SHELF</h1>
+    <p>Klik piringan hitam untuk memutar lagu & liriknya</p>
+
+    <div class="rak-vinyl">
+      <!-- Piringan 1: Shoegaze -->
+      <div class="item-vinyl" onclick="pilihGenre('shoegaze')">
+        <div class="piringan" id="disc-shoegaze">
+          <div class="label-tengah" style="background-color: #FF85B3;">☁️</div>
+          <div class="lubang"></div>
+        </div>
+        <div class="nama-genre">SHOEGAZE</div>
+      </div>
+
+      <!-- Piringan 2: Visual Kei -->
+      <div class="item-vinyl" onclick="pilihGenre('vkei')">
+        <div class="piringan" id="disc-vkei">
+          <div class="label-tengah" style="background-color: #9d4edd;">🥀</div>
+          <div class="lubang"></div>
+        </div>
+        <div class="nama-genre">VISUAL KEI</div>
+      </div>
+
+      <!-- Piringan 3: Alternative Rock -->
+      <div class="item-vinyl" onclick="pilihGenre('altrock')">
+        <div class="piringan" id="disc-altrock">
+          <div class="label-tengah" style="background-color: #e63946;">⚡</div>
+          <div class="lubang"></div>
+        </div>
+        <div class="nama-genre">ALT ROCK</div>
+      </div>
+    </div>
+
+    <div class="kotak-lirik">
+      <div id="judulVibe">Belum ada piringan yang diputar...</div>
+      <div id="teksLirik">Pilih salah satu vinyl di atas untuk mulai mendengarkan.</div>
+      
+      <!-- Pemutar Lagu YouTube Otomatis -->
+      <div id="wadahPlayer">
+        <iframe id="playerYoutube" style="border-radius:12px;" width="100%" height="180" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dataGenre = {
+      shoegaze: {
+        bg: "#B6D8F2",
+        teks: "#1a1a2e",
+        judul: "☁️ NOW SPINNING: Wisp - Your Face",
+        lirik: "\"And then I see your face\nI see your face\nI see your face\"",
+        videoId: "wgHykcrHWfU"
+      },
+      vkei: {
+        bg: "#1b1128",
+        teks: "#f3d5ff",
+        judul: "🥀 NOW SPINNING: Plastic Tree - Kuuchuu Buranko",
+        lirik: "\"ゆらゆら揺れながら\n僕らはただ求めてく\"",
+        videoId: "70S0Lhdt4bI"
+      },
+      altrock: {
+        bg: "#3d1e24",
+        teks: "#ffd6d6",
+        judul: "⚡ NOW SPINNING: Deftones - Please Please Please Let Me Get What I Want",
+        lirik: "\"So please, please, please\nLet me get what I want\nLord knows it would be the first time\"",
+        videoId: "oiKM-NDx9Jw"
+      }
+    };
+
+    function pilihGenre(genre) {
+      document.querySelectorAll('.piringan').forEach(p => p.classList.remove('berputar'));
+      document.getElementById('disc-' + genre).classList.add('berputar');
+
+      const info = dataGenre[genre];
+      
+      document.body.style.backgroundColor = info.bg;
+      document.body.style.color = info.teks;
+      document.getElementById('judulVibe').innerText = info.judul;
+      document.getElementById('teksLirik').innerText = info.lirik;
+
+      document.getElementById('wadahPlayer').style.display = "block";
+      document.getElementById('playerYoutube').src = "https://youtube.com" + info.videoId + "?autoplay=1";
+    }
+  </script>
+
+</body>
+</html>
